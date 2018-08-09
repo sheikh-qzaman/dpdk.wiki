@@ -1,3 +1,4 @@
+ISRv Config:
 Building configuration...
 
 Current configuration : 6651 bytes
@@ -248,3 +249,476 @@ wsma agent notify
 !
 !
 end
+
+
+ASAv Config:
+Building configuration...
+
+Current configuration : 6651 bytes
+!
+! Last configuration change at 00:10:58 UTC Thu Aug 9 2018 by cisco
+!
+version 16.8
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service call-home
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+platform console serial
+!
+hostname Router
+!
+boot-start-marker
+boot-end-marker
+!
+!
+vrf definition Mgmt-intf
+ !
+ address-family ipv4
+ exit-address-family
+ !        
+ address-family ipv6
+ exit-address-family
+!
+!
+no aaa new-model
+call-home
+ ! If contact email address in call-home is configured as sch-smart-licensing@cisco.com
+ ! the email address configured in Cisco Smart License Portal will be used as contact email address to send SCH notifications.
+ contact-email-addr sch-smart-licensing@cisco.com
+ profile "CiscoTAC-1"
+  active
+  destination transport-method http
+  no destination transport-method email
+!
+!
+!
+!
+!
+!
+!
+!         
+!
+!
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+!
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!         
+crypto pki trustpoint TP-self-signed-1214323461
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-1214323461
+ revocation-check none
+ rsakeypair TP-self-signed-1214323461
+!
+crypto pki trustpoint SLA-TrustPoint
+ enrollment pkcs12
+ revocation-check crl
+!
+!
+crypto pki certificate chain TP-self-signed-1214323461
+ certificate self-signed 01
+  30820330 30820218 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 31323134 33323334 3631301E 170D3138 30383038 32333234 
+  30335A17 0D323030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D31 32313433 
+  32333436 31308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 
+  0A028201 01009C17 F9BE7F23 5D67D058 DED5078D 1F7863E7 E04FC75D 50560B10 
+  1553AAF1 B71F517F E2A2DF7C 843E559E F3E2C878 3BD18914 DA18028C C520042B 
+  8F26A819 32CE5ED3 B617EAEF B2305EFD 5D05CD2A 62E44119 0E9D3B62 4FF5CB7A 
+  F6E3BBFF 3BA9D984 BF95ED71 C2CDFE3A 9E81EBE9 0548A47B 29E6C670 C422CCB8 
+  A681774F 961504A5 08AB561A 25239931 29300EAA A542B173 225B8A70 E2EBB5FB 
+  0B4B3566 F4F0AB90 F0D58F48 0D93EE53 46BF61E1 07E64885 230B0F1C 0DA72A0B 
+  0E343E3F 44ED77B7 62E415E8 9340EA29 419F1B78 B1CF389F 4ABD7E52 F995F2AB 
+  DE2CEA4B 18CFFE43 56781C0F 42D6EC00 B42729FC C307956B AF2C7803 029F634D 
+  9087A182 38DB0203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 
+  301F0603 551D2304 18301680 14FF5B57 76DD9D46 D3FE4B14 7D327B13 D310A3EF 
+  16301D06 03551D0E 04160414 FF5B5776 DD9D46D3 FE4B147D 327B13D3 10A3EF16 
+  300D0609 2A864886 F70D0101 05050003 82010100 03DE92DD 6CC4F44C FC93F73A 
+  132E3D34 76D34251 536E6368 5060BBAD 8680DA8C FA790D8B 0AC582DC 424C6E17 
+  0C82B120 244F910D 753B5974 20F64633 1104EBCB FC2C2085 BEB7A1C6 62E4DAE1 
+  28F7BAEF 611C0DD5 268391C6 C2B3FDA6 D5A27087 8C528AB3 00C7B55B 593A2CDF 
+  7CB06D11 C2A32E53 DF08C843 18C543AA 88484D6E C757C2E2 91161881 B908B21C 
+  C56C8AA2 629D2397 46F6FD60 2C3B032A 0FDD19AF 6CE00F19 03FB9E06 CBEDB761 
+  87B68094 2808F981 13E5D899 9C97C334 7689C50D E1C35F8B 8B965A4F 3B8330EA 
+  0AB5F745 409BDB79 EDE733A1 EDE68A25 AEBEE9FE 26D010C7 38F9ED3D 211B4EC8 
+  4A2E124C 3960BC41 36915663 53FEA3B6 40D9E9C6
+  	quit
+crypto pki certificate chain SLA-TrustPoint
+ certificate ca 01
+  30820321 30820209 A0030201 02020101 300D0609 2A864886 F70D0101 0B050030 
+  32310E30 0C060355 040A1305 43697363 6F312030 1E060355 04031317 43697363 
+  6F204C69 63656E73 696E6720 526F6F74 20434130 1E170D31 33303533 30313934 
+  3834375A 170D3338 30353330 31393438 34375A30 32310E30 0C060355 040A1305 
+  43697363 6F312030 1E060355 04031317 43697363 6F204C69 63656E73 696E6720 
+  526F6F74 20434130 82012230 0D06092A 864886F7 0D010101 05000382 010F0030 
+  82010A02 82010100 A6BCBD96 131E05F7 145EA72C 2CD686E6 17222EA1 F1EFF64D 
+  CBB4C798 212AA147 C655D8D7 9471380D 8711441E 1AAF071A 9CAE6388 8A38E520 
+  1C394D78 462EF239 C659F715 B98C0A59 5BBB5CBD 0CFEBEA3 700A8BF7 D8F256EE 
+  4AA4E80D DB6FD1C9 60B1FD18 FFC69C96 6FA68957 A2617DE7 104FDC5F EA2956AC 
+  7390A3EB 2B5436AD C847A2C5 DAB553EB 69A9A535 58E9F3E3 C0BD23CF 58BD7188 
+  68E69491 20F320E7 948E71D7 AE3BCC84 F10684C7 4BC8E00F 539BA42B 42C68BB7 
+  C7479096 B4CB2D62 EA2F505D C7B062A4 6811D95B E8250FC4 5D5D5FB8 8F27D191 
+  C55F0D76 61F9A4CD 3D992327 A8BB03BD 4E6D7069 7CBADF8B DF5F4368 95135E44 
+  DFC7C6CF 04DD7FD1 02030100 01A34230 40300E06 03551D0F 0101FF04 04030201 
+  06300F06 03551D13 0101FF04 05300301 01FF301D 0603551D 0E041604 1449DC85 
+  4B3D31E5 1B3E6A17 606AF333 3D3B4C73 E8300D06 092A8648 86F70D01 010B0500 
+  03820101 00507F24 D3932A66 86025D9F E838AE5C 6D4DF6B0 49631C78 240DA905 
+  604EDCDE FF4FED2B 77FC460E CD636FDB DD44681E 3A5673AB 9093D3B1 6C9E3D8B 
+  D98987BF E40CBD9E 1AECA0C2 2189BB5C 8FA85686 CD98B646 5575B146 8DFC66A8 
+  467A3DF4 4D565700 6ADF0F0D CF835015 3C04FF7C 21E878AC 11BA9CD2 55A9232C 
+  7CA7B7E6 C1AF74F6 152E99B7 B1FCF9BB E973DE7F 5BDDEB86 C71E3B49 1765308B 
+  5FB0DA06 B92AFE7F 494E8A9E 07B85737 F3A58BE1 1A48A229 C37C1E69 39F08678 
+  80DDCD16 D6BACECA EEBC7CF9 8428787B 35202CDC 60E4616A B623CDBD 230E3AFB 
+  418616A9 4093E049 4D10AB75 27E86F73 932E35B5 8862FDAE 0275156F 719BB2F0 
+  D697DF7F 28
+        quit
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid ISRV sn 9V761NF6DBA
+license accept end user agreement
+license boot level ax
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+username cisco privilege 15 secret 5 $1$2dxc$YijF1wT0ieZQntAmVYs3J0
+!
+redundancy
+!
+!         
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet1
+ vrf forwarding Mgmt-intf
+ ip address 10.20.0.2 255.255.255.0
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet2
+ mtu 9216
+ ip address 172.25.217.237 255.255.255.0
+ ip nat outside
+ load-interval 30
+ negotiation auto
+ no keepalive
+ no mop enabled
+ no mop sysid
+!
+interface GigabitEthernet3
+ ip address 13.1.1.1 255.255.255.0
+ ip nat inside
+ load-interval 30
+ negotiation auto
+ no keepalive
+ no mop enabled
+ no mop sysid
+!
+ip nat inside source list 1 interface GigabitEthernet2 overload
+ip forward-protocol nd
+ip http server
+ip http authentication local
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 172.25.217.1
+ip route vrf Mgmt-intf 0.0.0.0 0.0.0.0 10.20.0.1
+!
+ip ssh source-interface GigabitEthernet1
+ip ssh rsa keypair-name ssh-key
+ip ssh version 2
+ip scp server enable
+!
+access-list 1 permit any
+access-list 1 permit 13.1.1.0 0.0.0.255
+!
+!
+!
+!
+control-plane
+!
+!         
+!
+!
+!
+!
+line con 0
+ stopbits 1
+line vty 0 4
+ login local
+ transport input ssh
+!
+wsma agent exec
+!
+wsma agent config
+!
+wsma agent filesys
+!
+wsma agent notify
+!
+!
+end
+
+Router# exit
+Connection to 10.20.0.2 closed by remote host.
+Connection to 10.20.0.2 closed.
+[root@nfvis ~]# ssh cisco@10.20.0.3
+[root@nfvis ~]# ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 cisco@10.20.0.3d. Their offer: diffie-hellman-group1-sha1
+cisco@10.20.0.3's password: 
+User cisco logged in to ciscoasa
+Logins over the last 1 days: 6.  Last login: 17:24:53 PST Aug 8 2018 from 10.20.0.1
+Failed logins since the last login: 0.  
+Type help or '?' for a list of available commands.
+ciscoasa> en
+Password: 
+ciscoasa# show run
+ciscoasa# show running-config 
+: Saved
+
+: 
+: Serial Number: 9ASK66SUUEC
+: Hardware:   ASAv, 2048 MB RAM, CPU Pentium II 2000 MHz
+:
+ASA Version 9.9(2) 
+!
+firewall transparent
+hostname ciscoasa
+enable password $sha512$5000$PihNjUqUr2iihAyMbfXakg==$2aDECkH0t9nVgj6dhG5kRQ== pbkdf2
+!
+license smart
+ feature tier standard
+ throughput level 2G
+names
+
+!
+interface GigabitEthernet0/0
+ description svc-net
+ bridge-group 10
+ nameif outside
+ security-level 0
+!
+interface GigabitEthernet0/1
+ description lan-net
+ bridge-group 10
+ nameif inside
+ security-level 100
+!
+interface Management0/0
+ description Management Network-DO NOT CHANGE 
+ management-only
+ nameif management
+ security-level 100
+ ip address 10.20.0.3 255.255.255.0 
+!
+interface BVI10
+ ip address 13.1.1.2 255.255.255.0 
+!
+ftp mode passive
+clock timezone PST -7
+dns domain-lookup outside
+dns server-group DefaultDNS
+ name-server 171.70.168.183 
+ name-server 173.36.131.10 
+access-list ALL extended permit ip any any 
+pager lines 23
+mtu management 1500
+mtu inside 1500
+mtu outside 1500
+no failover
+icmp unreachable rate-limit 1 burst-size 1
+no asdm history enable
+arp timeout 14400
+no arp permit-nonconnected
+arp rate-limit 8192
+access-group ALL in interface outside
+route management 0.0.0.0 0.0.0.0 10.20.0.1 1
+route outside 0.0.0.0 0.0.0.0 13.1.1.1 1
+timeout xlate 3:00:00
+timeout pat-xlate 0:00:30
+timeout conn 1:00:00 half-closed 0:10:00 udp 0:02:00 sctp 0:02:00 icmp 0:00:02
+timeout sunrpc 0:10:00 h323 0:05:00 h225 1:00:00 mgcp 0:05:00 mgcp-pat 0:05:00
+timeout sip 0:30:00 sip_media 0:02:00 sip-invite 0:03:00 sip-disconnect 0:02:00
+timeout sip-provisional-media 0:02:00 uauth 0:05:00 absolute
+timeout tcp-proxy-reassembly 0:01:00
+timeout floating-conn 0:00:00
+timeout conn-holddown 0:00:15
+timeout igp stale-route 0:01:10
+user-identity default-domain LOCAL
+aaa authentication http console LOCAL 
+aaa authentication ssh console LOCAL 
+aaa authentication login-history
+http server enable
+http 0.0.0.0 0.0.0.0 management
+http 0.0.0.0 0.0.0.0 inside
+http 0.0.0.0 0.0.0.0 outside
+no snmp-server location
+no snmp-server contact
+crypto ipsec security-association pmtu-aging infinite
+crypto ca trustpoint _SmartCallHome_ServerCA
+ no validation-usage
+ crl configure
+crypto ca trustpool policy
+ auto-import
+crypto ca certificate chain _SmartCallHome_ServerCA
+ certificate ca 513fb9743870b73440418d30930699ff
+    30820538 30820420 a0030201 02021051 3fb97438 70b73440 418d3093 0699ff30 
+    0d06092a 864886f7 0d01010b 05003081 ca310b30 09060355 04061302 55533117 
+    30150603 55040a13 0e566572 69536967 6e2c2049 6e632e31 1f301d06 0355040b 
+    13165665 72695369 676e2054 72757374 204e6574 776f726b 313a3038 06035504 
+    0b133128 63292032 30303620 56657269 5369676e 2c20496e 632e202d 20466f72 
+    20617574 686f7269 7a656420 75736520 6f6e6c79 31453043 06035504 03133c56 
+    65726953 69676e20 436c6173 73203320 5075626c 69632050 72696d61 72792043 
+    65727469 66696361 74696f6e 20417574 686f7269 7479202d 20473530 1e170d31 
+    33313033 31303030 3030305a 170d3233 31303330 32333539 35395a30 7e310b30 
+    09060355 04061302 5553311d 301b0603 55040a13 1453796d 616e7465 6320436f 
+    72706f72 6174696f 6e311f30 1d060355 040b1316 53796d61 6e746563 20547275 
+    7374204e 6574776f 726b312f 302d0603 55040313 2653796d 616e7465 6320436c 
+    61737320 33205365 63757265 20536572 76657220 4341202d 20473430 82012230 
+    0d06092a 864886f7 0d010101 05000382 010f0030 82010a02 82010100 b2d805ca 
+    1c742db5 175639c5 4a520996 e84bd80c f1689f9a 422862c3 a530537e 5511825b 
+    037a0d2f e17904c9 b4967719 81019459 f9bcf77a 9927822d b783dd5a 277fb203 
+    7a9c5325 e9481f46 4fc89d29 f8be7956 f6f7fdd9 3a68da8b 4b823341 12c3c83c 
+    ccd6967a 84211a22 04032717 8b1c6861 930f0e51 80331db4 b5ceeb7e d062acee 
+    b37b0174 ef6935eb cad53da9 ee9798ca 8daa440e 25994a15 96a4ce6d 02541f2a 
+    6a26e206 3a6348ac b44cd175 9350ff13 2fd6dae1 c618f59f c9255df3 003ade26 
+    4db42909 cd0f3d23 6f164a81 16fbf283 10c3b8d6 d855323d f1bd0fbd 8c52954a 
+    16977a52 2163752f 16f9c466 bef5b509 d8ff2700 cd447c6f 4b3fb0f7 02030100 
+    01a38201 63308201 5f301206 03551d13 0101ff04 08300601 01ff0201 00303006 
+    03551d1f 04293027 3025a023 a021861f 68747470 3a2f2f73 312e7379 6d63622e 
+    636f6d2f 70636133 2d67352e 63726c30 0e060355 1d0f0101 ff040403 02010630 
+    2f06082b 06010505 07010104 23302130 1f06082b 06010505 07300186 13687474 
+    703a2f2f 73322e73 796d6362 2e636f6d 306b0603 551d2004 64306230 60060a60 
+    86480186 f8450107 36305230 2606082b 06010505 07020116 1a687474 703a2f2f 
+    7777772e 73796d61 7574682e 636f6d2f 63707330 2806082b 06010505 07020230 
+    1c1a1a68 7474703a 2f2f7777 772e7379 6d617574 682e636f 6d2f7270 61302906 
+    03551d11 04223020 a41e301c 311a3018 06035504 03131153 796d616e 74656350 
+    4b492d31 2d353334 301d0603 551d0e04 1604145f 60cf6190 55df8443 148a602a 
+    b2f57af4 4318ef30 1f060355 1d230418 30168014 7fd365a7 c2ddecbb f03009f3 
+    4339fa02 af333133 300d0609 2a864886 f70d0101 0b050003 82010100 5e945649 
+    dd8e2d65 f5c13651 b603e3da 9e7319f2 1f59ab58 7e6c2605 2cfa81d7 5c231722 
+    2c3793f7 86ec85e6 b0a3fd1f e232a845 6fe1d9fb b9afd270 a0324265 bf84fe16 
+    2a8f3fc5 a6d6a393 7d43e974 21913528 f463e92e edf7f55c 7f4b9ab5 20e90abd 
+    e045100c 14949a5d a5e34b91 e8249b46 4065f422 72cd99f8 8811f5f3 7fe63382 
+    e6a8c57e fed008e2 25580871 68e6cda2 e614de4e 52242dfd e5791353 e75e2f2d 
+    4d1b6d40 15522bf7 87897812 816ed94d aa2d78d4 c22c3d08 5f87919e 1f0eb0de 
+    30526486 89aa9d66 9c0e760c 80f274d8 2af8b83a ced7d60f 11be6bab 14f5bd41 
+    a0226389 f1ba0f6f 2963662d 3fac8c72 c5fbc7e4 d40ff23b 4f8c29c7
+  quit
+telnet timeout 5
+ssh stricthostkeycheck
+ssh 0.0.0.0 0.0.0.0 management
+ssh 0.0.0.0 0.0.0.0 inside
+ssh 0.0.0.0 0.0.0.0 outside
+ssh timeout 5
+ssh version 2
+ssh key-exchange group dh-group1-sha1
+console timeout 0
+threat-detection basic-threat
+threat-detection statistics access-list
+no threat-detection statistics tcp-intercept
+ntp server 72.163.32.44 source outside prefer
+dynamic-access-policy-record DfltAccessPolicy
+username cisco password $sha512$5000$7gvCeSqxU/hkznwH7abJaw==$TNV+pdxYyXROcd7qxDSQug== pbkdf2
+!
+class-map inspection_default
+ match default-inspection-traffic
+!
+!
+policy-map type inspect dns preset_dns_map
+ parameters
+  message-length maximum client auto
+  message-length maximum 512
+  no tcp-inspection
+policy-map global_policy
+ class inspection_default
+  inspect ip-options 
+  inspect netbios 
+  inspect rtsp 
+  inspect sunrpc 
+  inspect tftp 
+  inspect xdmcp 
+  inspect dns preset_dns_map 
+  inspect ftp 
+  inspect h323 h225 
+  inspect h323 ras 
+  inspect rsh 
+  inspect esmtp 
+  inspect sqlnet 
+  inspect sip  
+  inspect skinny  
+policy-map type inspect dns migrated_dns_map_2
+ parameters
+  message-length maximum client auto
+  message-length maximum 512
+  no tcp-inspection
+policy-map type inspect dns migrated_dns_map_1
+ parameters
+  message-length maximum client auto
+  message-length maximum 512
+  no tcp-inspection
+!
+service-policy global_policy global
+prompt hostname context 
+call-home reporting anonymous
+call-home
+ source-interface outside
+ profile License
+  destination address http https://pteodc-alphastg.cloudapps.cisco.com/its/service/oddce/services/DDCEService
+  destination transport-method http
+ profile CiscoTAC-1
+  no active
+  destination address http https://tools.cisco.com/its/service/oddce/services/DDCEService
+  destination address email callhome@cisco.com
+  destination address http https://pteodc-alphastg.cloudapps.cisco.com/its/service/oddce/services/DDCEService
+  destination transport-method http
+  subscribe-to-alert-group diagnostic
+  subscribe-to-alert-group environment
+  subscribe-to-alert-group inventory periodic monthly
+  subscribe-to-alert-group configuration periodic monthly
+  subscribe-to-alert-group telemetry periodic daily
+Cryptochecksum:63981f271158429371847360a27c4288
+: end
