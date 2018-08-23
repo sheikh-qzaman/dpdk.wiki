@@ -1,4 +1,5 @@
 SR-IOV--ISRv--DPDK--ASAv--virtio (switch)
+Image Location: http://172.27.141.70/nfvis-local-builds02/squmruzz/qcow2/
 ## ISRv domain xml
 ```
 <domain type='kvm' id='4' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
