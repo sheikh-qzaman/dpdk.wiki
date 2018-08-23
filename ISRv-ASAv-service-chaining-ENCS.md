@@ -372,27 +372,6 @@ username cisco privilege 15 secret 5 $1$2dxc$YijF1wT0ieZQntAmVYs3J0
 !
 redundancy
 !
-!         
-!
-!
-!
-!
-! 
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-! 
-! 
-!
 !
 interface GigabitEthernet1
  vrf forwarding Mgmt-intf
